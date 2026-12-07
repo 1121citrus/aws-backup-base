@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-07
+
+### Changed
+
+- Regenerated `build`, `.github/workflows/ci.yml`, and the managed
+  `include/logging`/`include/logging.md` from the current 1121-citrus
+  `src/build/generate`: drops the unpinned-clone `security` advisory
+  stage, replaces the separate Trivy DB prime step with a bounded retry
+  inside the scan itself, defers a failing gating scan's exit so the
+  remaining scans/advisories still run (the build still fails and
+  refuses to push), passes `IMAGE` to `test/staging` so it tests the
+  image just built, and stops the help text from re-printing its
+  trailing `set -` line. `build` and `ci.yml` also gain the
+  `include/logging` and `include/path` checks now declared in the
+  project config.
+
 ## [1.2.3] - 2026-11-15
 
 ### Fixed
@@ -241,7 +257,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release
 
-[Unreleased]: https://github.com/1121citrus/aws-backup-base/compare/v1.2.3...HEAD
+[Unreleased]: https://github.com/1121citrus/aws-backup-base/compare/v1.2.4...HEAD
+[1.2.4]: https://github.com/1121citrus/aws-backup-base/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/1121citrus/aws-backup-base/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/1121citrus/aws-backup-base/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/1121citrus/aws-backup-base/compare/v1.2.0...v1.2.1
