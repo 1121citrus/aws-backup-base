@@ -31,6 +31,8 @@ jobs:
         docker run --rm "${full_image}:${VERSION}" bash -c 'bash --version | head -1'
         docker run --rm "${full_image}:${VERSION}" test -x /usr/local/bin/healthcheck-base
         docker run --rm "${full_image}:${VERSION}" test -x /usr/local/bin/startup-base
+        docker run --rm "${full_image}:${VERSION}" test -r /usr/local/include/logging
+        docker run --rm "${full_image}:${VERSION}" test -r /usr/local/include/path
         docker run --rm "${full_image}:${VERSION}" test -r /usr/local/include/common-functions
       trivyignore: .trivyignore
     secrets: inherit
