@@ -75,7 +75,7 @@ Every build runs Trivy and Grype against the final image:
 | ---- | ----- | ---- |
 | Trivy | CRITICAL and HIGH CVEs | Blocking — `./build` passes `--exit-code 1`; a finding not covered by `.trivyignore` fails the build. |
 | Grype | All severities | Advisory only — `./build` runs Grype and prints its findings, but the invocation has no `--fail-on` flag, so Grype's own exit code (0 regardless of findings) never fails the build. |
-| Docker Scout | — | Not implemented. `BUILD_SCAN_SCOUT` is documented in `./build --help` and the stage list, but no corresponding scan stage exists in the script. |
+| Docker Scout | CRITICAL and HIGH CVEs | Blocking in CI (the shared scan job) — a finding not listed in `.scoutignore` fails the job. `./build` has no Scout stage. |
 
 Grype's output is still worth reading on every build: it covers Medium/Low
 severities Trivy's `--severity HIGH,CRITICAL` filter skips, and its own
@@ -183,3 +183,18 @@ This project is licensed under AGPL-3.0-or-later. If you modify this
 image and make it available over a network, you must make the
 corresponding source code available to users of that network service.
 See [LICENSE.md](LICENSE.md) for the full terms.
+
+### Docker Scout exceptions
+
+`.scoutignore` lists the 12 HIGH findings Scout reports against the
+installed Amazon Linux 2023 packages (reviewed 2026-12-17, image 1.2.4):
+
+| CVE | Package | Reason |
+| --- | ------- | ------ |
+| CVE-2025-66418, CVE-2025-66471, CVE-2026-21441, CVE-2026-44431, CVE-2026-97689 | `python3-urllib3` 1.25.10 | Fixed in the RPM. `rpm -q --changelog python3-urllib3` lists each as a "Fix"; Scout compares the unpatched upstream version string. |
+| CVE-2021-33503, CVE-2023-43804 | `python3-urllib3` 1.25.10 | Same version-string mismatch; covered by the matching `.grype.yaml` entries. |
+| CVE-2022-40897, CVE-2024-6345, CVE-2025-47273 | `python3-setuptools` 59.6.0 | Fixed in the RPM. `rpm -q --changelog python3-setuptools` lists each as a "Fix". |
+| CVE-2023-31484, CVE-2023-31486 | `perl` 5.32.1 | Not reachable. Both are in `CPAN.pm`, which the image does not install (no `perl-CPAN`, no `/usr/bin/cpan`). |
+
+Re-check the list on every AL2023 digest refresh and drop an entry once
+Scout stops reporting it.

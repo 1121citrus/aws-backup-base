@@ -1,0 +1,40 @@
+# .scoutignore — Docker Scout CVEs reviewed and accepted as currently
+# unfixable or not applicable. Applied to Scout's own report by the shared
+# CI scan job (Scout has no native ignorefile, unlike Trivy's --ignorefile
+# or Grype's --config). One CVE/GHSA id per line; '#' starts a comment.
+#
+# Every entry here is documented in SECURITY.md. These are findings the
+# installed Amazon Linux 2023 RPMs already handle, or that cannot be reached
+# in this image; they are not scanner noise to be dismissed. Review this
+# list whenever the AL2023 digest is refreshed or aws-backup-base is bumped.
+#
+# Added 2026-12-17, verified against the aws-backup-base 1.2.4 image.
+
+# python3-urllib3 1.25.10 (AL2023 RPM python3-urllib3-1.25.10-5.amzn2023.0.6).
+# Scout compares the upstream version in the egg-info (1.25.10) with the
+# advisory range and ignores Amazon's backported patches. `rpm -q
+# --changelog python3-urllib3` lists "Fix" entries for CVE-2025-66418,
+# CVE-2025-66471, CVE-2026-21441, CVE-2026-44431 and CVE-2026-97689.
+# CVE-2021-33503 and CVE-2023-43804 are the older pair covered by the
+# matching entries in .grype.yaml.
+CVE-2021-33503
+CVE-2023-43804
+CVE-2025-66418
+CVE-2025-66471
+CVE-2026-21441
+CVE-2026-44431
+CVE-2026-97689
+
+# python3-setuptools 59.6.0 (AL2023 RPM python3-setuptools-59.6.0-2.amzn2023.0.6).
+# Same version-string mismatch. `rpm -q --changelog python3-setuptools`
+# lists "Fix" entries for CVE-2022-40897, CVE-2024-6345 and CVE-2025-47273.
+CVE-2022-40897
+CVE-2024-6345
+CVE-2025-47273
+
+# perl 5.32.1 (perl-* subpackages). Both CVEs are in CPAN.pm (missing TLS
+# certificate verification). The image installs no perl-CPAN package: there
+# is no CPAN.pm and no /usr/bin/cpan, so the vulnerable code is absent and
+# cannot be reached.
+CVE-2023-31484
+CVE-2023-31486

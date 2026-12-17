@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   against `usr/local/bin/supercronic` in 1.2.4, and an image built on
   it fails Scout even when it replaces the binary.
 
+### Added
+
+- `.scoutignore` with the 12 reviewed HIGH findings Scout reports against
+  the AL2023 packages (urllib3, setuptools, perl); see SECURITY.md.
+
 ## [1.2.4] - 2026-12-07
 
 ### Changed
