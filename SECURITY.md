@@ -39,11 +39,12 @@ The version is pinned via `SUPERCRONIC_VERSION` and the Go toolchain is
 pinned via `SUPERCRONIC_BUILDER_IMAGE`.
 
 This avoids waiting for upstream binary releases when Go stdlib CVE fixes
-land in Go first. The current builder pin (`golang:1.27.4-alpine`) includes
+land in Go first. The current builder pin (`golang:1.27.5-alpine`) includes
 the Go fixes for:
 
 | CVE | Severity | Component |
 | --- | -------- | --------- |
+| CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053 | HIGH | Go `stdlib`, fixed in Go 1.27.5 |
 | GO-2026-6859 | Unknown (Grype) | Go `stdlib`, fixed in Go 1.27.4 |
 | CVE-2026-111943 | HIGH | `crypto/x509` man-in-the-middle via untrusted intermediate certificates |
 | CVE-2026-78667 | HIGH | `net/http` denial of service via crafted HTTP Range headers |

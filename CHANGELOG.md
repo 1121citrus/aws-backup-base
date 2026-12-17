@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-16
+
+### Security
+
+- Build supercronic with `golang:1.27.5-alpine` (was 1.27.4). The Go
+  standard library in 1.27.4 carries CVE-2026-97044, CVE-2026-97047,
+  CVE-2026-97048, CVE-2026-97049, CVE-2026-97050 and CVE-2026-97053
+  (HIGH), all fixed in 1.27.5. Trivy and Docker Scout report them
+  against `usr/local/bin/supercronic` in 1.2.4, and an image built on
+  it fails Scout even when it replaces the binary.
+
 ## [1.2.4] - 2026-12-07
 
 ### Changed

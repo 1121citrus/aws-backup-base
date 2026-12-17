@@ -24,7 +24,7 @@ ARG AL2023_IMAGE_DIGEST=sha256:3ccfbe800f864982b0a4e124a614b2382518cbd04b3c1cd35
 # renovate: datasource=github-releases depName=aptible/supercronic
 ARG SUPERCRONIC_VERSION=v0.2.49
 # renovate: datasource=docker depName=golang
-ARG SUPERCRONIC_BUILDER_IMAGE=golang:1.27.4-alpine
+ARG SUPERCRONIC_BUILDER_IMAGE=golang:1.27.5-alpine
 
 ARG VERSION=dev
 
